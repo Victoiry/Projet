@@ -149,13 +149,23 @@ class Gestionnaire(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(cible.stat().st_size))
         self.send_header("Cache-Control", "no-cache")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Frame-Options", "DENY")
+        # La preview Arena affiche l'application dans un cadre. Ce mode est
+        # explicitement activé par SILLAGE_PREVIEW ; l'installation locale
+        # conserve par défaut la protection contre l'intégration.
+        preview = os.environ.get("SILLAGE_PREVIEW") == "1"
+        if not preview:
+            self.send_header("X-Frame-Options", "DENY")
+        ancetres = (
+            "frame-ancestors https://arena.ai https://*.arena.ai "
+            "https://e2b.app https://*.e2b.app"
+            if preview else "frame-ancestors 'none'"
+        )
         self.send_header(
             "Content-Security-Policy",
             "default-src 'self'; script-src 'self'; "
             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
             "connect-src 'self'; object-src 'none'; base-uri 'none'; "
-            "frame-ancestors 'none'",
+            + ancetres,
         )
         self.end_headers()
         self.wfile.write(cible.read_bytes())
@@ -277,6 +287,68 @@ class Gestionnaire(BaseHTTPRequestHandler):
                 magasin.supprimer_carte(carte_id)
                 self._json({"ok": True})
                 return
+        if morceaux == ["api", "lecons"]:
+            if methode == "GET":
+                self._json({"lecons": magasin.lister_lecons()})
+                return
+            if methode == "POST":
+                corps = self._lire_json()
+                sections = corps.get("sections")
+                if not sections and corps.get("contenu"):
+                    contenu = str(corps.get("contenu", "")).strip()
+                    titre_section = str(corps.get("titre_section", "À retenir"))
+                    if contenu.startswith("# "):
+                        premiere, _, reste = contenu.partition("\n")
+                        titre_section = premiere[2:].strip() or titre_section
+                        contenu = reste.strip()
+                    sections = [{"titre": titre_section, "texte": contenu}]
+                lecon = magasin.creer_lecon(
+                    str(corps.get("titre", "")),
+                    str(corps.get("description", "")),
+                    str(corps.get("niveau", "Débutant")),
+                    int(corps.get("duree_minutes", 10) or 10),
+                    sections,
+                    corps.get("cartes") or [],
+                )
+                self._json(lecon.vers_dict(), 201)
+                return
+        if len(morceaux) == 3 and morceaux[:2] == ["api", "lecons"]:
+            lecon_id = morceaux[2]
+            if methode == "GET":
+                lecon = magasin.obtenir_lecon(lecon_id)
+                donnees = lecon.vers_dict()
+                donnees["progression"] = next(
+                    (
+                        element["progression"]
+                        for element in magasin.lister_lecons()
+                        if element["id"] == lecon_id
+                    ),
+                    {},
+                )
+                self._json({"lecon": donnees})
+                return
+            if methode == "PATCH":
+                self._json(
+                    magasin.modifier_lecon(lecon_id, **self._lire_json()).vers_dict()
+                )
+                return
+            if methode == "DELETE":
+                magasin.supprimer_lecon(lecon_id)
+                self._json({"ok": True})
+                return
+        if len(morceaux) == 4 and morceaux[:2] == ["api", "lecons"]:
+            lecon_id, action = morceaux[2], morceaux[3]
+            if action == "progression" and methode == "POST":
+                corps = self._lire_json()
+                self._json(magasin.enregistrer_progression_lecon(
+                    lecon_id,
+                    int(corps.get("etape", 0) or 0),
+                    bool(corps.get("terminee", False)),
+                ))
+                return
+            if action == "installer" and methode == "POST":
+                self._json(magasin.installer_lecon(lecon_id), 201)
+                return
         if morceaux == ["api", "demo"] and methode == "POST":
             corps = self._lire_json()
             self._json(charger_demo(magasin, remplacer=bool(corps.get("remplacer"))))
@@ -332,9 +404,17 @@ class Gestionnaire(BaseHTTPRequestHandler):
             paquets.append(donnees)
         statistiques = calculer_statistiques(magasin)
         statistiques["session_disponible"] = len(magasin.cartes_a_reviser())
+        lecons = magasin.lister_lecons()
         return {
             "statistiques": statistiques,
             "paquets": paquets,
+            "lecons": {
+                "liste": lecons,
+                "total": len(lecons),
+                "terminees": sum(
+                    1 for lecon in lecons if lecon["progression"]["terminee"]
+                ),
+            },
             "parametres": magasin.obtenir_parametres().vers_dict(),
             "maintenant": vers_iso(),
         }

@@ -1,0 +1,678 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 000000000000000000000050;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				fr,
+				Base,
+			);
+			mainGroup = 00000000000000000000000A;
+			productRefGroup = 00000000000000000000000F;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000064,
+				0000000000000000000000C8,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXGroup section */
+		00000000000000000000000A /* MailTrad */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000000B,
+				00000000000000000000000C,
+				00000000000000000000000D,
+				00000000000000000000000E,
+				00000000000000000000000F,
+				000000000000000000000010,
+			);
+			sourceTree = "<group>";
+		};
+		00000000000000000000000B /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000065,
+				000000000000000000000066,
+				000000000000000000000067,
+				000000000000000000000068,
+				000000000000000000000069,
+			);
+			name = Host;
+			path = Host;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000C /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000000C9,
+				0000000000000000000000CA,
+				0000000000000000000000CB,
+			);
+			name = Extension;
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000012D,
+				00000000000000000000012E,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000191,
+				000000000000000000000192,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0000000000000000000001F5,
+				0000000000000000000001F6,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000010 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000258,
+				000000000000000000000259,
+				00000000000000000000025A,
+				00000000000000000000025B,
+				00000000000000000000025C,
+				00000000000000000000025D,
+				00000000000000000000025E,
+				00000000000000000000025F,
+				000000000000000000000260,
+				000000000000000000000261,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000065 /* MailTradApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MailTradApp.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000066 /* TranslationCoordinator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TranslationCoordinator.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000067 /* SettingsView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SettingsView.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000068 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		000000000000000000000069 /* Host.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Host.entitlements;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000C9 /* MailTradExtension.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MailTradExtension.swift;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000CA /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		0000000000000000000000CB /* Extension.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Extension.entitlements;
+			sourceTree = "<group>";
+		};
+		00000000000000000000012D /* Core.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Core.swift;
+			sourceTree = "<group>";
+		};
+		00000000000000000000012E /* Bridge.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Bridge.swift;
+			sourceTree = "<group>";
+		};
+		000000000000000000000191 /* mailtrad-core.js */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			path = mailtrad-core.js;
+			sourceTree = "<group>";
+		};
+		000000000000000000000192 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		0000000000000000000001F5 /* MailTrad.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = MailTrad.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		0000000000000000000001F6 /* MailTradExtension.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.app-extension;
+			includeInIndex = 0;
+			path = MailTradExtension.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		000000000000000000000258 /* AppKit.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = AppKit.framework;
+			path = System/Library/Frameworks/AppKit.framework;
+			sourceTree = SDKROOT;
+		};
+		000000000000000000000259 /* SwiftUI.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = SwiftUI.framework;
+			path = System/Library/Frameworks/SwiftUI.framework;
+			sourceTree = SDKROOT;
+		};
+		00000000000000000000025A /* MailKit.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = MailKit.framework;
+			path = System/Library/Frameworks/MailKit.framework;
+			sourceTree = SDKROOT;
+		};
+		00000000000000000000025B /* JavaScriptCore.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = JavaScriptCore.framework;
+			path = System/Library/Frameworks/JavaScriptCore.framework;
+			sourceTree = SDKROOT;
+		};
+		00000000000000000000025C /* CryptoKit.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = CryptoKit.framework;
+			path = System/Library/Frameworks/CryptoKit.framework;
+			sourceTree = SDKROOT;
+		};
+		00000000000000000000025D /* NaturalLanguage.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = NaturalLanguage.framework;
+			path = System/Library/Frameworks/NaturalLanguage.framework;
+			sourceTree = SDKROOT;
+		};
+		00000000000000000000025E /* Translation.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = Translation.framework;
+			path = System/Library/Frameworks/Translation.framework;
+			sourceTree = SDKROOT;
+		};
+		00000000000000000000025F /* ServiceManagement.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = ServiceManagement.framework;
+			path = System/Library/Frameworks/ServiceManagement.framework;
+			sourceTree = SDKROOT;
+		};
+		000000000000000000000260 /* Carbon.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = Carbon.framework;
+			path = System/Library/Frameworks/Carbon.framework;
+			sourceTree = SDKROOT;
+		};
+		000000000000000000000261 /* Combine.framework */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = wrapper.framework;
+			name = Combine.framework;
+			path = System/Library/Frameworks/Combine.framework;
+			sourceTree = SDKROOT;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXBuildFile section */
+		00000000000000000000044D /* MailTradApp.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000065;
+		};
+		00000000000000000000044E /* TranslationCoordinator.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000066;
+		};
+		00000000000000000000044F /* SettingsView.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000067;
+		};
+		000000000000000000000450 /* Core.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000012D;
+		};
+		000000000000000000000451 /* Bridge.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000012E;
+		};
+		000000000000000000000452 /* mailtrad-core.js */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000191;
+		};
+		000000000000000000000453 /* Assets.xcassets */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000192;
+		};
+		000000000000000000000454 /* MailTradExtension.appex */ = {
+			isa = PBXBuildFile;
+			fileRef = 0000000000000000000001F6;
+			settings = {
+				ATTRIBUTES = (RemoveHeadersOnCopy, );
+			};
+		};
+		000000000000000000000640 /* AppKit.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000258;
+		};
+		000000000000000000000641 /* SwiftUI.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000259;
+		};
+		000000000000000000000642 /* MailKit.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025A;
+		};
+		000000000000000000000643 /* JavaScriptCore.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025B;
+		};
+		000000000000000000000644 /* CryptoKit.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025C;
+		};
+		000000000000000000000645 /* NaturalLanguage.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025D;
+		};
+		000000000000000000000646 /* Translation.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025E;
+		};
+		000000000000000000000647 /* ServiceManagement.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025F;
+		};
+		000000000000000000000648 /* Carbon.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000260;
+		};
+		000000000000000000000649 /* Combine.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000261;
+		};
+		000000000000000000000835 /* MailTradExtension.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 0000000000000000000000C9;
+		};
+		000000000000000000000836 /* Core.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000012D;
+		};
+		000000000000000000000837 /* Bridge.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000012E;
+		};
+		000000000000000000000838 /* mailtrad-core.js */ = {
+			isa = PBXBuildFile;
+			fileRef = 000000000000000000000191;
+		};
+		000000000000000000000A2A /* MailKit.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025A;
+		};
+		000000000000000000000A2B /* JavaScriptCore.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025B;
+		};
+		000000000000000000000A2C /* CryptoKit.framework */ = {
+			isa = PBXBuildFile;
+			fileRef = 00000000000000000000025C;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000078 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000044D,
+				00000000000000000000044E,
+				00000000000000000000044F,
+				000000000000000000000450,
+				000000000000000000000451,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000DC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000835,
+				000000000000000000000836,
+				000000000000000000000837,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000079 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000640,
+				000000000000000000000641,
+				000000000000000000000642,
+				000000000000000000000643,
+				000000000000000000000644,
+				000000000000000000000645,
+				000000000000000000000646,
+				000000000000000000000647,
+				000000000000000000000648,
+				000000000000000000000649,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000DD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000A2A,
+				000000000000000000000A2B,
+				000000000000000000000A2C,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		00000000000000000000007A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000452,
+				000000000000000000000453,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0000000000000000000000DE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000838,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		00000000000000000000007B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				000000000000000000000454,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXContainerItemProxy section */
+		000000000000000000000082 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000001;
+			proxyType = 1;
+			remoteGlobalIDString = 0000000000000000000000C8;
+			remoteInfo = MailTradExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000000083 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0000000000000000000000C8;
+			targetProxy = 000000000000000000000082;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000064 /* MailTrad */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000051;
+			buildPhases = (
+				000000000000000000000078,
+				000000000000000000000079,
+				00000000000000000000007A,
+				00000000000000000000007B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000083,
+			);
+			name = MailTrad;
+			productName = MailTrad;
+			productReference = 0000000000000000000001F5;
+			productType = com.apple.product-type.application;
+		};
+		0000000000000000000000C8 /* MailTradExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000052;
+			buildPhases = (
+				0000000000000000000000DC,
+				0000000000000000000000DD,
+				0000000000000000000000DE,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MailTradExtension;
+			productName = MailTradExtension;
+			productReference = 0000000000000000000001F6;
+			productType = com.apple.product-type.app-extension;
+		};
+/* End PBXNativeTarget section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000046 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000047 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				ONLY_ACTIVE_ARCH = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		000000000000000000000048 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Host/Host.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Host/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.victoiry.mailtrad;
+				PRODUCT_NAME = MailTrad;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		000000000000000000000049 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Host/Host.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Host/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.victoiry.mailtrad;
+				PRODUCT_NAME = MailTrad;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		00000000000000000000004A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Extension/Extension.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				OTHER_LDFLAGS = (
+					"-Xlinker",
+					"-e",
+					"-Xlinker",
+					_NSExtensionMain,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.victoiry.mailtrad.extension;
+				PRODUCT_NAME = MailTradExtension;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		00000000000000000000004B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Extension/Extension.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				OTHER_LDFLAGS = (
+					"-Xlinker",
+					"-e",
+					"-Xlinker",
+					_NSExtensionMain,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.victoiry.mailtrad.extension;
+				PRODUCT_NAME = MailTradExtension;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000050 /* Build configuration list for PBXProject MailTrad */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000046,
+				000000000000000000000047,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000051 /* Build configuration list for PBXNativeTarget MailTrad */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000048,
+				000000000000000000000049,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000052 /* Build configuration list for PBXNativeTarget MailTradExtension */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000000004A,
+				00000000000000000000004B,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}
