@@ -80,7 +80,7 @@ class ProjectTests(unittest.TestCase):
         self.assertIn('ln -s /Applications', package)
         self.assertIn('MailTrad-macOS.dmg', workflow)
         self.assertIn('MailTrad-macOS.dmg.sha256', workflow)
-        self.assertIn('runs-on: macos-latest', workflow)
+        self.assertIn('runs-on: macos-15-intel', workflow)
         self.assertIn('actions/upload-artifact@v6', workflow)
 
     def test_packaging_with_mocked_macos_tools(self):

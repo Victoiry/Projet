@@ -33,7 +33,7 @@ jobs:
   macos:
     name: Compilation native et DMG
     needs: portable
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
