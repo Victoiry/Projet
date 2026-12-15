@@ -1,0 +1,65 @@
+name: MailTrad
+
+on:
+  push:
+    paths:
+      - 'mail-traducteur/**'
+      - '.github/workflows/mailtrad.yml'
+  pull_request:
+    paths:
+      - 'mail-traducteur/**'
+      - '.github/workflows/mailtrad.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mailtrad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable:
+    name: Tests MIME / HTML / projet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: mail-traducteur/scripts/test.sh
+
+  macos:
+    name: Compilation native et DMG
+    needs: portable
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version de Xcode
+        run: xcodebuild -version
+      - name: Construire l’application universelle et le DMG
+        run: mail-traducteur/scripts/build.sh
+      - name: Vérifier les architectures et le DMG
+        run: |
+          lipo -archs mail-traducteur/build/MailTrad.app/Contents/MacOS/MailTrad
+          lipo -archs mail-traducteur/build/MailTrad.app/Contents/PlugIns/MailTradExtension.appex/Contents/MacOS/MailTradExtension
+          hdiutil verify mail-traducteur/build/MailTrad-macOS.dmg
+          (cd mail-traducteur/build && shasum -a 256 -c MailTrad-macOS.dmg.sha256)
+      - name: Publier le DMG et son empreinte
+        uses: actions/upload-artifact@v4
+        with:
+          name: MailTrad-macOS-DMG
+          path: |
+            mail-traducteur/build/MailTrad-macOS.dmg
+            mail-traducteur/build/MailTrad-macOS.dmg.sha256
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publier aussi le ZIP (compatibilité)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MailTrad-macOS-ZIP
+          path: mail-traducteur/build/MailTrad-macOS.zip
+          if-no-files-found: error
+          retention-days: 30

@@ -29,9 +29,10 @@ Des petits projets simples et utiles par **Victoiry** — un dossier par projet.
 | `shortaction/` | ⌨️ **ShortAction** — raccourcis clavier personnalisés (macOS/Windows, app PySide6) |
 | `depotscore/` | 🩺 **DepotScore** — audit de dépôts GitHub : score, utilité, lien de téléchargement |
 | `sillage/` | 🌊 **Sillage** — mémorisation par répétition espacée (app web locale, Python) |
+| `mail-traducteur/` | ✉️ **MailTrad** — extension native Apple Mail pour macOS : traduction en conservant le HTML, les images et les pièces jointes |
 
 💡 Tous les outils de la boîte à outils marchent avec **Python 3 seul** — aucune dépendance à installer.
-Exceptions : `shortaction/` (PySide6) et `sillage/` (application web locale).
+Exceptions : `shortaction/` (PySide6), `sillage/` (application web locale) et `mail-traducteur/` (projet Swift/MailKit séparé, macOS 15+).
 
 ## 🏷️ Versions et paquets
 
@@ -51,7 +52,11 @@ python outils/paquets.py construire --projet calculette
 
 Tous les programmes possèdent une **interface graphique** : formulaires Tkinter
 pour les outils et le jeu GarconRunner, tableau de bord pour Sillage,
-interface native pour ShortAction. Aucun lanceur terminal n'est nécessaire.
+interface native pour ShortAction et MailTrad. Aucun lanceur terminal n'est nécessaire.
+MailTrad possède son propre projet Xcode et son propre workflow macOS ; il n'est pas
+inclus dans le catalogue Python des 23 outils. Le workflow produit un **DMG universel**
+(`MailTrad-macOS.dmg`, Apple Silicon et Intel) dans l'artefact **MailTrad-macOS-DMG** :
+[workflow et téléchargements MailTrad](https://github.com/Victoiry/Projet/actions/workflows/mailtrad.yml).
 
 La CI **📦 Paquets des programmes** produit pour chacun :
 
