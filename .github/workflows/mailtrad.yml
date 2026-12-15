@@ -69,6 +69,8 @@ jobs:
           lipo -archs mail-traducteur/build/MailTrad.app/Contents/PlugIns/MailTradExtension.appex/Contents/MacOS/MailTradExtension
           hdiutil verify mail-traducteur/build/MailTrad-macOS.dmg
           (cd mail-traducteur/build && shasum -a 256 -c MailTrad-macOS.dmg.sha256)
+      - name: Tester le parcours de traduction de l’extension
+        run: mail-traducteur/scripts/integration_test.sh
       - name: Publier le DMG et son empreinte
         uses: actions/upload-artifact@v6
         with:
