@@ -24,8 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: mail-traducteur/scripts/test.sh
@@ -33,10 +33,10 @@ jobs:
   macos:
     name: Compilation native et DMG
     needs: portable
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Version de Xcode
         run: xcodebuild -version
       - name: Construire l’application universelle et le DMG
@@ -48,16 +48,17 @@ jobs:
           hdiutil verify mail-traducteur/build/MailTrad-macOS.dmg
           (cd mail-traducteur/build && shasum -a 256 -c MailTrad-macOS.dmg.sha256)
       - name: Publier le DMG et son empreinte
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: MailTrad-macOS-DMG
+          compression-level: 0
           path: |
             mail-traducteur/build/MailTrad-macOS.dmg
             mail-traducteur/build/MailTrad-macOS.dmg.sha256
           if-no-files-found: error
           retention-days: 30
       - name: Publier aussi le ZIP (compatibilité)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: MailTrad-macOS-ZIP
           path: mail-traducteur/build/MailTrad-macOS.zip
