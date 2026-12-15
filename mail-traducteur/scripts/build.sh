@@ -35,8 +35,18 @@ if [[ ! -x "$APP/Contents/MacOS/MailTrad" || ! -x "$EXTENSION/Contents/MacOS/Mai
   echo 'Le build Xcode ne contient pas l’application, l’extension et leurs ressources.' >&2
   exit 1
 fi
-lipo -verify_arch arm64 x86_64 "$APP/Contents/MacOS/MailTrad"
-lipo -verify_arch arm64 x86_64 "$EXTENSION/Contents/MacOS/MailTradExtension"
+verify_architectures() {
+  local architectures
+  architectures="$(lipo -archs "$1")"
+  for arch in arm64 x86_64; do
+    if [[ " $architectures " != *" $arch "* ]]; then
+      echo "Architecture $arch manquante dans $1 : $architectures" >&2
+      return 1
+    fi
+  done
+}
+verify_architectures "$APP/Contents/MacOS/MailTrad"
+verify_architectures "$EXTENSION/Contents/MacOS/MailTradExtension"
 SIGN_OPTIONS=(--force --options runtime --sign "$SIGN_IDENTITY")
 if [[ "$SIGN_IDENTITY" != '-' ]]; then SIGN_OPTIONS+=(--timestamp); fi
 codesign "${SIGN_OPTIONS[@]}" --entitlements "$ROOT/Extension/Extension.entitlements" "$EXTENSION"

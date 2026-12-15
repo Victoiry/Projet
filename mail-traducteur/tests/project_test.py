@@ -73,6 +73,7 @@ class ProjectTests(unittest.TestCase):
             self.assertTrue(os.access(ROOT / 'scripts' / script, os.X_OK), script)
         self.assertIn("ARCHS='arm64 x86_64'", build)
         self.assertIn('ONLY_ACTIVE_ARCH=NO', build)
+        self.assertIn('lipo -archs', build)
         self.assertIn('scripts/package.sh', build)
         self.assertIn('hdiutil create -volname', package)
         self.assertIn('-format UDZO', package)
