@@ -83,6 +83,8 @@ class ProjectTests(unittest.TestCase):
         self.assertIn('MailTrad-macOS.dmg.sha256', workflow)
         self.assertIn('runs-on: macos-15-intel', workflow)
         self.assertIn('actions/upload-artifact@v6', workflow)
+        self.assertIn('mailtrad-v1.0.0', workflow)
+        self.assertIn('inputs.publish', workflow)
 
     def test_packaging_with_mocked_macos_tools(self):
         if os.name != 'posix':

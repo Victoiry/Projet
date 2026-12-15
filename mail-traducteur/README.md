@@ -16,7 +16,7 @@ Ce n’est ni un plugin Mail obsolète, ni une page web, ni une conversion des m
 
 ### Installer le DMG
 
-1. Téléchargez **`MailTrad-macOS.dmg`** depuis l’artefact **MailTrad-macOS-DMG** du [workflow GitHub MailTrad](https://github.com/Victoiry/Projet/actions/workflows/mailtrad.yml), puis extrayez le ZIP téléchargé par GitHub si nécessaire. Le DMG est un disque d’installation macOS compressé, pas une archive de sources.
+1. Téléchargez directement **[`MailTrad-macOS.dmg`](https://github.com/Victoiry/Projet/releases/download/mailtrad-v1.0.0/MailTrad-macOS.dmg)** depuis la prérelease GitHub. Le fichier est aussi disponible dans l’artefact **MailTrad-macOS-DMG** du [workflow GitHub MailTrad](https://github.com/Victoiry/Projet/actions/workflows/mailtrad.yml) ; dans ce cas, extrayez d’abord le ZIP téléchargé par GitHub. Le DMG est un disque d’installation macOS compressé, pas une archive de sources.
 2. Ouvrez le DMG et glissez **MailTrad.app** vers **Applications**. Lancez-le depuis `/Applications`. Le disque contient aussi un raccourci vers ce dossier.
 3. Si macOS bloque une application téléchargée sans signature Developer ID, utilisez le clic droit → **Ouvrir**, puis **Ouvrir** ou les réglages **Confidentialité et sécurité**. Le build CI est signé localement (ad hoc), pas notarisé par Apple.
 4. Dans Apple Mail : **Mail → Réglages → Extensions → MailTrad**. Activez l’extension. Si elle n’apparaît pas, quittez puis relancez Mail après avoir ouvert MailTrad.

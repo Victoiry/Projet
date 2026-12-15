@@ -10,6 +10,11 @@ on:
       - 'mail-traducteur/**'
       - '.github/workflows/mailtrad.yml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publier le DMG dans une prérelease GitHub
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -35,6 +40,8 @@ jobs:
     needs: portable
     runs-on: macos-15-intel
     timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v6
       - name: Version de Xcode
@@ -79,3 +86,14 @@ jobs:
           path: mail-traducteur/build/MailTrad-macOS.zip
           if-no-files-found: error
           retention-days: 30
+      - name: Publier le DMG dans une prérelease GitHub
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag='mailtrad-v1.0.0'
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" mail-traducteur/build/MailTrad-macOS.dmg mail-traducteur/build/MailTrad-macOS.dmg.sha256 --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" mail-traducteur/build/MailTrad-macOS.dmg mail-traducteur/build/MailTrad-macOS.dmg.sha256 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'MailTrad 1.0.0 — DMG macOS' --notes 'DMG universel pour macOS 15+ (Apple Silicon et Intel). Signature ad hoc, non notarisé. Ouvrez le disque puis glissez MailTrad.app dans Applications. L’intégration réelle dans Apple Mail reste à valider sur votre Mac.' --prerelease
+          fi

@@ -56,7 +56,8 @@ interface native pour ShortAction et MailTrad. Aucun lanceur terminal n'est néc
 MailTrad possède son propre projet Xcode et son propre workflow macOS ; il n'est pas
 inclus dans le catalogue Python des 23 outils. Le workflow produit un **DMG universel**
 (`MailTrad-macOS.dmg`, Apple Silicon et Intel) dans l'artefact **MailTrad-macOS-DMG** :
-[workflow et téléchargements MailTrad](https://github.com/Victoiry/Projet/actions/workflows/mailtrad.yml).
+[télécharger le DMG](https://github.com/Victoiry/Projet/releases/download/mailtrad-v1.0.0/MailTrad-macOS.dmg)
+ou consulter le [workflow MailTrad](https://github.com/Victoiry/Projet/actions/workflows/mailtrad.yml).
 
 La CI **📦 Paquets des programmes** produit pour chacun :
 
