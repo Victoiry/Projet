@@ -70,7 +70,22 @@ jobs:
           hdiutil verify mail-traducteur/build/MailTrad-macOS.dmg
           (cd mail-traducteur/build && shasum -a 256 -c MailTrad-macOS.dmg.sha256)
       - name: Tester le parcours de traduction de l’extension
-        run: mail-traducteur/scripts/integration_test.sh
+        run: |
+          set -o pipefail
+          if ! mail-traducteur/scripts/integration_test.sh 2>&1 | tee "$RUNNER_TEMP/mailtrad-integration.log"; then
+            tail -25 "$RUNNER_TEMP/mailtrad-integration.log" | while IFS= read -r line; do
+              printf '::error::%s\n' "$line"
+            done
+            exit 1
+          fi
+      - name: Conserver le test d’intégration en cas d’échec
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: MailTrad-integration-log
+          path: ${{ runner.temp }}/mailtrad-integration.log
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Publier le DMG et son empreinte
         uses: actions/upload-artifact@v6
         with:
