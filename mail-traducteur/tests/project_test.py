@@ -158,7 +158,9 @@ esac
         bridge = (ROOT / 'Shared/Bridge.swift').read_text()
 
         # Le défaut initial renvoyait nil tant que le cache traduit était vide.
-        self.assertIn('let selected = original ? data : (translated ?? data)', extension)
+        self.assertIn('let requested = bridge.manual(key, variant: variant)', extension)
+        self.assertIn('let hasTranslation = requested && translated != nil', extension)
+        self.assertIn('selected = original ? data : translated', extension)
         self.assertIn('primaryActionTitle: "Traduire"', extension)
         self.assertIn('bridge.requestManual(value.key, variant: value.variant)', extension)
         self.assertIn('bridge.manual(request.key, variant: request.variant)', coordinator)
