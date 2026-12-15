@@ -40,7 +40,22 @@ jobs:
       - name: Version de Xcode
         run: xcodebuild -version
       - name: Construire l’application universelle et le DMG
-        run: mail-traducteur/scripts/build.sh
+        run: |
+          set -o pipefail
+          if ! mail-traducteur/scripts/build.sh 2>&1 | tee "$RUNNER_TEMP/mailtrad-build.log"; then
+            grep -E '(^|[[:space:]])(error:|fatal error:)|BUILD FAILED|The following build commands failed|No such file|not found' "$RUNNER_TEMP/mailtrad-build.log" | tail -8 | while IFS= read -r line; do
+              printf '::error::%s\n' "$line"
+            done
+            exit 1
+          fi
+      - name: Conserver le journal en cas d’échec
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: MailTrad-build-log
+          path: ${{ runner.temp }}/mailtrad-build.log
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Vérifier les architectures et le DMG
         run: |
           lipo -archs mail-traducteur/build/MailTrad.app/Contents/MacOS/MailTrad
