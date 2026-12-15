@@ -27,9 +27,17 @@ final class MailTradExtension: NSObject, MEExtension, MEMessageSecurityHandler {
         let variant = settings.variant
         let translated = bridge.translated(key, variant: variant)
         let status = bridge.status(key, variant: variant)
-        let hasTranslation = translated != nil
+        let requested = bridge.manual(key, variant: variant)
+        // Une ancienne traduction automatique éventuellement présente dans le
+        // cache ne doit plus s'afficher sans action explicite de l'utilisateur.
+        let hasTranslation = requested && translated != nil
         let original = hasTranslation && bridge.originalView(key, variant: variant)
-        let selected = original ? data : (translated ?? data)
+        let selected: Data
+        if hasTranslation, let translated {
+            selected = original ? data : translated
+        } else {
+            selected = data
+        }
 
         let context = try? JSONEncoder().encode(
             BannerContext(key: key, target: settings.target, variant: variant)
@@ -42,7 +50,7 @@ final class MailTradExtension: NSObject, MEExtension, MEMessageSecurityHandler {
             status: status,
             hasTranslation: hasTranslation,
             original: original,
-            pending: bridge.manual(key, variant: variant)
+            pending: requested
         )
         return MEDecodedMessage(
             data: selected,
