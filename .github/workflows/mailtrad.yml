@@ -73,9 +73,14 @@ jobs:
         run: |
           set -o pipefail
           if ! mail-traducteur/scripts/integration_test.sh 2>&1 | tee "$RUNNER_TEMP/mailtrad-integration.log"; then
-            tail -25 "$RUNNER_TEMP/mailtrad-integration.log" | while IFS= read -r line; do
+            grep -E 'error:|fatal error|Undefined symbols|ld:|assertion|TestFailure' "$RUNNER_TEMP/mailtrad-integration.log" | head -25 | while IFS= read -r line; do
               printf '::error::%s\n' "$line"
             done
+            if ! grep -qE 'error:|fatal error|Undefined symbols|ld:|assertion|TestFailure' "$RUNNER_TEMP/mailtrad-integration.log"; then
+              tail -25 "$RUNNER_TEMP/mailtrad-integration.log" | while IFS= read -r line; do
+                printf '::error::%s\n' "$line"
+              done
+            fi
             exit 1
           fi
       - name: Conserver le test d’intégration en cas d’échec
