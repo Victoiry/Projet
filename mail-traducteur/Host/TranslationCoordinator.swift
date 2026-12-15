@@ -104,7 +104,7 @@ final class TranslationCoordinator: ObservableObject {
         if sample.unicodeScalars.filter({ CharacterSet.letters.contains($0) }).count >= 20 {
             let recognizer = NLLanguageRecognizer()
             recognizer.processString(sample)
-            if let language = recognizer.dominantLanguage, (recognizer.languageHypotheses[language] ?? 0) >= 0.55 { return normalize(language.rawValue) }
+            if let language = recognizer.dominantLanguage, (recognizer.languageHypotheses(withMaximum: 1)[language] ?? 0) >= 0.55 { return normalize(language.rawValue) }
         }
         return nil
     }
@@ -125,9 +125,10 @@ final class TranslationCoordinator: ObservableObject {
         guard let id = operationID else { return }
         self.session = session
         defer {
-            guard operationID == id else { return }
-            finish(id)
-            if !Task.isCancelled { scan() }
+            if operationID == id {
+                finish(id)
+                if !Task.isCancelled { scan() }
+            }
         }
         if preparing {
             do { try await session.prepareTranslation(); if operationID == id { statusText = "Les langues Apple sont prêtes." } }

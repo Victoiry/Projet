@@ -51,11 +51,11 @@ final class MailTradExtension: NSObject, MEExtension, MEMessageSecurityHandler {
     func extensionViewController(messageContext: Data) -> MEExtensionViewController? { nil }
     func extensionViewController(signers: [MEMessageSigner]) -> MEExtensionViewController? { nil }
 
-    func getEncodingStatus(for message: MEMessage, composeContext: MEComposeContext, completionHandler: @escaping (MEOutgoingMessageEncodingStatus) -> Void) {
+    func getEncodingStatus(for message: MEMessage, composeContext: MEComposeContext, completionHandler: @escaping @Sendable (MEOutgoingMessageEncodingStatus) -> Void) {
         completionHandler(MEOutgoingMessageEncodingStatus(canSign: false, canEncrypt: false, securityError: nil, addressesFailingEncryption: []))
     }
 
-    func encode(_ message: MEMessage, composeContext: MEComposeContext, completionHandler: @escaping (MEMessageEncodingResult) -> Void) {
+    func encode(_ message: MEMessage, composeContext: MEComposeContext, completionHandler: @escaping @Sendable (MEMessageEncodingResult) -> Void) {
         completionHandler(MEMessageEncodingResult(encodedMessage: nil, signingError: nil, encryptionError: nil))
     }
 }
