@@ -66,14 +66,15 @@ struct MailTradExtensionIntegration {
         guard let second = mailExtension.decodedMessage(forMessageData: raw) else {
             throw TestFailure("L’extension a renvoyé nil après traduction.")
         }
-        guard second.rawData == translated, second.rawData != raw else {
+        guard let secondData = second.rawData,
+              secondData == translated, secondData != raw else {
             throw TestFailure("Le message traduit n’est pas celui rendu par le moteur.")
         }
         guard second.banner?.primaryActionTitle == "Afficher l’original" else {
             throw TestFailure("Le bandeau ne permet pas de revenir à l’original.")
         }
         let translatedAnalysis = try core.analyze(
-            second.rawData,
+            secondData,
             subject: settings.translateSubject
         )
         guard translatedAnalysis.segments.contains(where: { $0.text.hasPrefix("FR · ") }) else {
